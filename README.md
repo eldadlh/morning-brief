@@ -4,6 +4,12 @@ A free morning brief for your phone, built by Claude. Each morning you get 1 pri
 
 **It never changes your files.** It works with any folder you use with Claude, however you organise it.
 
+![Example morning brief on a phone, with today's plan, the top 3 and the 4 colours to choose from](images/morning-brief-demo.png)
+
+*Example with invented details. Yours is private to you.*
+
+**Choose your colour.** Tap the round button at the top of your brief to pick cream, sky blue, garden green or black and white. Your phone remembers it.
+
 ## What you need
 
 - **A paid Claude plan:** Pro, Max, Ultra, Team or Enterprise. The free plan does not include the Code tab or private pages.
@@ -83,7 +89,8 @@ Update my morning brief to the newest version and keep my choices.
 
 1. Run `claude plugin marketplace update morning-brief`, then `claude plugin update morning-brief@morning-brief`.
 2. If their `my-brief.md` has a schedule link, put the new text of `skills/brief/SKILL.md` in that 1 task under THE METHOD, because the task carries its own copy. Change nothing else in it and no other task.
-3. Do not run the setup questions again.
+3. Run the brief once now, starting from the new page design, so that their page gets it too.
+4. Do not run the setup questions again.
 
 **To uninstall:** run `claude plugin uninstall morning-brief@morning-brief`, then `claude plugin marketplace remove morning-brief`. Remind them about steps 1 and 3 under "Remove it". Never delete their folder yourself.
 

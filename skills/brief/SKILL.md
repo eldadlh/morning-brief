@@ -5,7 +5,7 @@ description: Builds the person's own morning brief as 1 private web page made fo
 
 # Morning Brief
 
-**Version:** 4.0 - 27 December 2026 (a plugin that saves only in its own folder). 3.4 - 27 December 2026 (every time is shown in the person's own time zone). 3.3 - 27 December 2026 (email and calendar only, 25 emails opened at most, newest message only). 3.2 - 26 December 2026 (a bill is checked for payment before it is called open). 3.1 - 26 December 2026 (a scheduled run carries the choices in its own instructions and the page remembers what it showed). 3.0 - 25 December 2026 (personal: reads `my-brief.md`; 1 phone screen with the top 3 and the rest folded; any connected software; scheduled run with a phone alert). 2.0 - 20 December 2026 (a brief, not a workstation).
+**Version:** 4.1 - 27 December 2026 (a colour button with 4 looks). 4.0 - 27 December 2026 (a plugin that saves only in its own folder). 3.4 - 27 December 2026 (every time is shown in the person's own time zone). 3.3 - 27 December 2026 (email and calendar only, 25 emails opened at most, newest message only). 3.2 - 26 December 2026 (a bill is checked for payment before it is called open). 3.1 - 26 December 2026 (a scheduled run carries the choices in its own instructions and the page remembers what it showed). 3.0 - 25 December 2026 (personal: reads `my-brief.md`; 1 phone screen with the top 3 and the rest folded; any connected software; scheduled run with a phone alert). 2.0 - 20 December 2026 (a brief, not a workstation).
 
 A brief tells the person what today looks like and what needs them. It links to where the work lives. It never does the work.
 
@@ -52,7 +52,7 @@ Put everything that needs the person in 1 list and rank it in this order:
 The first 3 are the top 3. The rest go in the group they belong to, such as bills to pay, or else under "more things". An item appears once on the page. A group's count and total still include an item shown in the top 3, with the words "1 is in your top 3". If everything in a group is already in the top 3, leave the group out. Fewer than 3 is fine: never fill the space. An item from the last brief with nothing new can stay in the top 3 only if it is still among the most urgent; add "day 3" to its line, counted from its first date in the `shown` list.
 
 ## BUILD THE PAGE
-Copy `morning-brief-page.html`, which sits beside this file (`${CLAUDE_SKILL_DIR}/morning-brief-page.html`), to a temporary file outside the person's folder, because it will hold private email details. Delete that temporary file once the page is up. In a scheduled run, copy the current page instead: keep its head and styles exactly and replace everything inside `<main>`, using the same kinds of blocks. Fill every `{{...}}`, delete the comments and any section that is empty. Order:
+Copy `morning-brief-page.html`, which sits beside this file (`${CLAUDE_SKILL_DIR}/morning-brief-page.html`), to a temporary file outside the person's folder, because it will hold private email details. Delete that temporary file once the page is up. In a scheduled run, copy the current page instead: keep its head, its styles and everything after `</main>` exactly and replace everything inside `<main>`, using the same kinds of blocks. Fill every `{{...}}`, delete the comments and any section that is empty. The round colour button stays on every page. Order:
 
 1. Greeting by the clock ("Good morning" before 12:00, "Good afternoon" until 18:00, then "Good evening"), first name, date and "from <assistant>" if there is one.
 2. **Today:** at most 4 lines, then the rest folded. If nothing is left today, show tomorrow here instead and call it "Tomorrow".
@@ -86,4 +86,5 @@ The address lives in `morning-brief-link.txt` in the BRIEF FOLDER, or in the sch
 ## WHEN THEY ANSWER
 - "Never tell me about X": add X to `brief-suppressions.txt`, add it under NEVER SHOW in the scheduled task too and confirm in 1 line. "Show me X again" removes it from both.
 - "Change my brief", or a new time, place or topic: run the `morning-brief:setup` skill.
+- "Change the colour": tell them to tap the round button at the top of the page. It has 4 looks and is remembered on each phone or computer separately.
 - Help with an item: do it as a normal request. Anything that sends, pays or deletes needs their yes first.

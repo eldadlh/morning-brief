@@ -1,6 +1,6 @@
 {
   "name": "morning-brief",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A private morning brief for your phone, built from your own email and calendar. It never changes your files.",
   "author": { "name": "eldadlh" },
   "repository": "https://github.com/eldadlh/morning-brief",
