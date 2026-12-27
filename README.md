@@ -4,6 +4,16 @@ A free morning brief for your phone, built by Claude. Each morning you get 1 pri
 
 **It never changes your files.** It works with any folder you use with Claude, however you organise it.
 
+## What you need
+
+- **A paid Claude plan:** Pro, Max, Ultra, Team or Enterprise. The free plan does not include the Code tab or private pages.
+- **The Claude desktop app,** up to date, on Mac or Windows. Claude Code is the Code tab inside it, so there is nothing else to install for it.
+- **An email or calendar from Google or Microsoft:** Gmail, Google Calendar or Microsoft 365. Both email and calendar is best. The setup helps you connect them. iCloud email and Apple Calendar do not work yet.
+- **Git,** a free tool Claude uses to download the plugin. Most Macs have it. On Windows you may need [Git for Windows](https://git-scm.com/downloads/win).
+- **For the phone alert:** the Claude app on your phone, signed in to the same account, with notifications turned on.
+
+You do not need a GitHub account, coding knowledge or a special folder layout. On a company account, an admin may have turned off plugins, private pages or scheduled tasks. Each brief uses a little of your Claude allowance.
+
 ## Set it up
 
 1. Open the Claude app on your computer, go to the **Code** tab and choose the folder you already use. Any folder is fine.
@@ -16,8 +26,6 @@ A free morning brief for your phone, built by Claude. Each morning you get 1 pri
 
 3. Claude may ask for permission to install it. Read what it says and say yes if you are happy.
 4. Answer its 7 short questions.
-
-**You need:** the Claude desktop app and an email or calendar from Google or Microsoft. A paid Claude plan is needed for the brief to arrive by itself. Without one, type "good morning" when you want it.
 
 **If Claude cannot install it,** type this in the chat box yourself, then start a new chat and say "set up my morning brief":
 
@@ -67,7 +75,7 @@ Update my morning brief to the newest version and keep my choices.
    claude plugin install morning-brief@morning-brief --scope user
    ```
 
-   If `claude` is not found, use the full path in the `CLAUDE_CODE_EXECPATH` environment variable in its place. If the commands still fail, do not copy the files by hand. Give them the `/plugin install` line above to type.
+   If Git is missing, explain what it is, give them the link under "What you need" and wait until they have installed it. If `claude` is not found, use the full path in the `CLAUDE_CODE_EXECPATH` environment variable in its place. If the commands still fail, do not copy the files by hand. Give them the `/plugin install` line above to type.
 3. Run `claude plugin list --json`, find `morning-brief@morning-brief` and take its `installPath`. Read `skills/setup/SKILL.md` there in full and follow it from STEP 0. They do not need a new chat for this.
 4. When setup ends, tell them that "good morning" starts the brief in any new chat.
 
