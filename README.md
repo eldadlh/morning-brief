@@ -28,11 +28,12 @@ The person asked you to set up this brief. Work in the folder they have open now
    - https://raw.githubusercontent.com/eldadlh/morning-brief/main/skills/morning-brief-page.html
 
    Copy them exactly. Do not summarise or rewrite them.
-2. **Back up first.** If their folder already has a file with one of those names in `skills/`, copy it to `backups/morning-brief-<date and time>/` before you replace it. Do the same with `.claude/skills/morning-brief/SKILL.md` and `.claude/skills/set-up-my-morning-brief/SKILL.md` if they exist.
+2. **Back up first.** If their folder already has a file with one of those names in `skills/`, copy it to `backups/morning-brief-<date and time>/` inside their folder before you replace it. Keep the subfolders, so that files with the same name do not overwrite each other. Do the same with `.claude/skills/morning-brief/SKILL.md` and `.claude/skills/set-up-my-morning-brief/SKILL.md` if they exist.
 3. **Copy the 3 files** into `skills/` in their folder. Create `skills/` if it is missing. Copy only these 3 files.
 4. **Point old shortcuts to the new files.** If either `SKILL.md` file from step 2 exists, keep its `name`, use the `description` of the new full skill and make its text: "Read `skills/<file name>` in full and follow it."
 5. **Leave everything else as it is:** `CLAUDE.md`, memory, other skills, `my-brief.md`, `brief-suppressions.txt` and `morning-brief-link.txt`. Only the setup itself may update those last 3.
-6. **Start the setup.** Read `skills/set-up-my-morning-brief.md` in full and follow it from STEP 0.
+6. **Remember an older brief.** If you backed up a file in step 2, or found `brief-suppressions.txt`, they had a brief before. Look for its page link in the backed-up files and in any file those point to. In STEP 0, take the route "An older brief exists" and use that link and their never-show list. If you find no link, ask them for it before you make a new page.
+7. **Start the setup.** Read `skills/set-up-my-morning-brief.md` in full and follow it from STEP 0. Use only the official Gmail, Google Calendar or Microsoft 365 connectors, even if other email or calendar tools are connected.
 
 ## Get a newer version later
 
