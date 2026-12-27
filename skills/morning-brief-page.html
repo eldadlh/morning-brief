@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morning Brief</title>
+<meta name="claude:search" content="A private morning brief for a phone: today's plan, the top 3 things that need attention and everything else folded.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@700;800&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+/* Morning Brief page, Contigi AI, v3.0, 25 December 2026. All text is ink: no grey font. */
+:root{color-scheme:light;--bg:#F4ECD8;--card:#FBF5E6;--line:#E4DAC2;--ink:#1D1D1F;--blue:#0066CC;--on:#FFFFFF;--red:#B3261E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#17150F;--card:#221F17;--line:#3B3628;--ink:#F6F1E4;--blue:#8DBEF5;--on:#10233A;--red:#FF9C90}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#17150F;--card:#221F17;--line:#3B3628;--ink:#F6F1E4;--blue:#8DBEF5;--on:#10233A;--red:#FF9C90}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.35 "Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 16px 32px}
+h1,h2{font-family:"Source Sans 3","Trebuchet MS",Helvetica,Arial,sans-serif;margin:0}
+h1{font-weight:800;font-size:29px;line-height:1.1}
+h2{font-weight:700;font-size:19px;margin-bottom:6px}
+.date{margin:3px 0 12px}
+section,details.fold{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.row{display:flex;gap:12px;padding:5px 0}
+.row b{flex:none;min-width:48px}
+.row span{min-width:0;overflow-wrap:anywhere}
+.row .end{margin-inline-start:auto;flex:none}
+.clash{color:var(--red);font-weight:700}
+.item{display:flex;gap:11px;padding:9px 0;border-top:1px solid var(--line)}
+h2+.item,summary+.item{border-top:0}
+.item>div:last-child{min-width:0;overflow-wrap:anywhere}
+.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:var(--on);font-weight:700;font-size:15px;display:grid;place-items:center}
+.item b{display:block;font-size:17px;line-height:1.25}
+a{color:var(--blue);font-weight:600;text-decoration:none;display:inline-block;padding:4px 0}
+a:hover{text-decoration:underline}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;font-weight:600;min-height:24px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"\203A";color:var(--blue);font-size:22px;line-height:1;transition:transform .15s}
+details[open]>summary::after{transform:rotate(90deg)}
+details[open]>summary{margin-bottom:8px}
+summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.foot{text-align:center;font-size:15px;margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
+</style>
+</head>
+<body><main>
+<!-- HOW TO FILL: replace every {{...}}, copy a "repeat" block once per item, delete any section that is empty and delete every comment.
+     Text that came from an email or a record: write & as &amp; and < as &lt;. Translate the fixed words into the person's language. -->
+<h1>{{GREETING}}, {{FIRST NAME}}</h1>
+<p class="date">{{WEEKDAY DD MONTH YYYY}}<!-- only with an assistant: --> · from {{ASSISTANT}}</p>
+
+<section>
+<h2>Today</h2>
+<!-- repeat, at most 4. Overlap: put class="clash" on the <b>. Weather: put the word "Rain" or "Heat" in the <b>. -->
+<div class="row"><b>{{HH:MM}}</b><span>{{WHAT, WHERE OR WITH WHOM}}</span></div>
+</section>
+
+<section>
+<h2>Your top 3</h2>
+<!-- repeat, at most 3. No link known: delete the <a>. -->
+<div class="item"><div class="n">{{1}}</div><div><b>{{WHAT TO DO}}</b>{{WHY, IN 1 SHORT LINE}}<br><a href="{{LINK}}" target="_blank" rel="noopener">Open in {{PLACE}} &rsaquo;</a></div></div>
+</section>
+
+<!-- repeat for each folded group: bills to pay, their own topics, more of today, waiting on other people -->
+<details class="fold"><summary>{{GROUP}}: {{COUNT AND TOTAL}}</summary>
+<!-- repeat -->
+<div class="row"><span>{{WHO AND WHAT}}<br><a href="{{LINK}}" target="_blank" rel="noopener">Open in {{PLACE}} &rsaquo;</a></span><span class="end">{{AMOUNT OR DAYS}}</span></div>
+</details>
+
+<details class="fold"><summary>{{N}} more things</summary>
+<!-- repeat -->
+<div class="item"><div><b>{{WHAT TO DO}}</b>{{WHY}}<br><a href="{{LINK}}" target="_blank" rel="noopener">Open in {{PLACE}} &rsaquo;</a></div></div>
+</details>
+
+<details class="fold"><summary>What I read today{{ADD ": 1 place could not be read" ONLY WHEN TRUE}}</summary>
+<!-- repeat -->
+<div class="row"><span>{{PLACE}}</span><span class="end">{{N ITEMS, OR "could not read"}}</span></div>
+</details>
+
+<p class="foot">Updated {{DD MONTH, HH:MM}}</p>
+</main></body></html>
