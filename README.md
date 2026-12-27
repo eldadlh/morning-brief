@@ -2,11 +2,11 @@
 
 A free morning brief for your phone, built by Claude. Each morning you get 1 private page with today's plan, your top 3 and what else needs you, taken from your own email and calendar.
 
-It only reads your email and calendar. It never sends, replies, deletes or pays.
+**It never changes your files.** It works with any folder you use with Claude, however you organise it.
 
 ## Set it up
 
-1. Open the Claude app on your computer, go to the **Code** tab and choose the folder you already use with Claude. No folder yet? Make a new empty one and choose that.
+1. Open the Claude app on your computer, go to the **Code** tab and choose the folder you already use. Any folder is fine.
 2. Start a new chat and paste this:
 
    ```text
@@ -14,44 +14,71 @@ It only reads your email and calendar. It never sends, replies, deletes or pays.
    Read its instructions and set up this morning brief for me.
    ```
 
-3. Answer its 7 short questions. If Claude asks whether to follow this page's instructions, read them below and say yes if you are happy.
+3. Claude may ask for permission to install it. Read what it says and say yes if you are happy.
+4. Answer its 7 short questions.
 
-**You need:** the Claude desktop app and an email or calendar from Google or Microsoft. A paid Claude plan is needed for the brief to arrive by itself. Without one, you can still ask for it by typing "good morning".
+**You need:** the Claude desktop app and an email or calendar from Google or Microsoft. A paid Claude plan is needed for the brief to arrive by itself. Without one, type "good morning" when you want it.
 
-## Instructions for Claude
+**If Claude cannot install it,** type this in the chat box yourself, then start a new chat and say "set up my morning brief":
 
-The person asked you to set up this brief. Work in the folder they have open now, called **their folder** below. Explain each step in plain words.
+```text
+/plugin install morning-brief --marketplace eldadlh/morning-brief
+```
 
-1. **Get the files.** Download this repository to a temporary folder outside their folder. Use `git clone` or download these 3 files directly:
-   - https://raw.githubusercontent.com/eldadlh/morning-brief/main/skills/set-up-my-morning-brief.md
-   - https://raw.githubusercontent.com/eldadlh/morning-brief/main/skills/morning-brief.md
-   - https://raw.githubusercontent.com/eldadlh/morning-brief/main/skills/morning-brief-page.html
+## What it adds
 
-   Copy them exactly. Do not summarise or rewrite them.
-2. **Back up first.** If their folder already has a file with one of those names in `skills/`, copy it to `backups/morning-brief-<date and time>/` inside their folder before you replace it. Keep the subfolders, so that files with the same name do not overwrite each other. Do the same with `.claude/skills/morning-brief/SKILL.md` and `.claude/skills/set-up-my-morning-brief/SKILL.md` if they exist.
-3. **Copy the 3 files** into `skills/` in their folder. Create `skills/` if it is missing. Copy only these 3 files.
-4. **Point old shortcuts to the new files.** If either `SKILL.md` file from step 2 exists, keep its `name`, use the `description` of the new full skill and make its text: "Read `skills/<file name>` in full and follow it."
-5. **Leave everything else as it is:** `CLAUDE.md`, memory, other skills, `my-brief.md`, `brief-suppressions.txt` and `morning-brief-link.txt`. Only the setup itself may update those last 3.
-6. **Remember an older brief.** If you backed up a file in step 2, or found `brief-suppressions.txt`, they had a brief before. Look for its page link in the backed-up files and in any file those point to. In STEP 0, take the route "An older brief exists" and use that link and their never-show list. If you find no link, ask them for it before you make a new page.
-7. **Start the setup.** Read `skills/set-up-my-morning-brief.md` in full and follow it from STEP 0. Use only the official Gmail, Google Calendar or Microsoft 365 connectors, even if other email or calendar tools are connected.
+| What | Where |
+|---|---|
+| The plugin | Claude's own area on your computer (`~/.claude/plugins`), with an entry in Claude's settings to turn it on |
+| Your choices | A new `Morning Brief` folder in your Documents. If you already have one, yours is left alone and the new one is called `Morning Brief (Claude)` |
+| Your brief | A private page in your Claude account |
+| The daily run | A scheduled task in your Claude account, only if you say yes |
 
-## Get a newer version later
+It adds nothing to the folder you work in. `CLAUDE.md`, memory, skills and any older morning brief stay as they are.
 
-Open the same folder in the Code tab and paste this:
+It reads your email and calendar. It never sends, replies, deletes or pays.
+
+## Update it
+
+Paste this in a new chat:
 
 ```text
 Look at this repo: https://github.com/eldadlh/morning-brief
 Update my morning brief to the newest version and keep my choices.
 ```
 
-**For Claude:** follow steps 1 to 5 above. Then put the new text of `skills/morning-brief.md` in their scheduled task, under THE METHOD, because the task carries its own copy. Keep their choices, never-show list, page address, days and time. Change only the task linked in their `my-brief.md`. Do not run the setup questions again.
+## Remove it
 
-## What is in here
+1. Turn off the task called "Morning brief" at https://claude.ai/code/routines, if you scheduled it.
+2. Ask Claude: "Uninstall the morning-brief plugin."
+3. Delete the `Morning Brief` folder in your Documents if you no longer want your choices.
 
-| File | What it does |
-|---|---|
-| `skills/set-up-my-morning-brief.md` | Asks the 7 questions, builds the first brief and schedules it |
-| `skills/morning-brief.md` | Builds the brief each day |
-| `skills/morning-brief-page.html` | The look of the page |
+## Instructions for Claude
 
-Your choices and your brief stay in your own folder and your own Claude account. Nothing is sent to this repository.
+**The first rule:** never change, move, rename, replace or delete anything the person already has. Do not copy files from this repository into the folder they have open.
+
+**To install:**
+
+1. Tell them in 1 line what you will add and where, from the table above.
+2. Run these 2 commands:
+
+   ```bash
+   claude plugin marketplace add eldadlh/morning-brief
+   claude plugin install morning-brief@morning-brief --scope user
+   ```
+
+   If `claude` is not found, use the full path in the `CLAUDE_CODE_EXECPATH` environment variable in its place. If the commands still fail, do not copy the files by hand. Give them the `/plugin install` line above to type.
+3. Run `claude plugin list --json`, find `morning-brief@morning-brief` and take its `installPath`. Read `skills/setup/SKILL.md` there in full and follow it from STEP 0. They do not need a new chat for this.
+4. When setup ends, tell them that "good morning" starts the brief in any new chat.
+
+**To update:**
+
+1. Run `claude plugin marketplace update morning-brief`, then `claude plugin update morning-brief@morning-brief`.
+2. If their `my-brief.md` has a schedule link, put the new text of `skills/brief/SKILL.md` in that 1 task under THE METHOD, because the task carries its own copy. Change nothing else in it and no other task.
+3. Do not run the setup questions again.
+
+**To uninstall:** run `claude plugin uninstall morning-brief@morning-brief`, then `claude plugin marketplace remove morning-brief`. Remind them about steps 1 and 3 under "Remove it". Never delete their folder yourself.
+
+## Licence
+
+MIT: free to use, change and share.

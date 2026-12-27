@@ -1,0 +1,12 @@
+{
+  "name": "morning-brief",
+  "owner": { "name": "eldadlh" },
+  "description": "The Morning Brief plugin",
+  "plugins": [
+    {
+      "name": "morning-brief",
+      "source": "./",
+      "description": "A private morning brief for your phone, built from your own email and calendar"
+    }
+  ]
+}

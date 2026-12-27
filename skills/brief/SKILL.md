@@ -1,20 +1,26 @@
 ---
-name: morning-brief
+name: brief
 description: Builds the person's own morning brief as 1 private web page made for a phone, with today's plan, their top 3 and everything else folded, using the choices saved in my-brief.md. Use whenever the person says "morning brief", "good morning" or "brief me" (also "Brief me" plus the assistant's first name), at any time of day, or when a scheduled task asks for it.
 ---
 
 # Morning Brief
 
-**Version:** 3.4 - 27 December 2026 (every time is shown in the person's own time zone). 3.3 - 27 December 2026 (email and calendar only, 25 emails opened at most, newest message only). 3.2 - 26 December 2026 (a bill is checked for payment before it is called open). 3.1 - 26 December 2026 (a scheduled run carries the choices in its own instructions and the page remembers what it showed). 3.0 - 25 December 2026 (personal: reads `my-brief.md`; 1 phone screen with the top 3 and the rest folded; any connected software; scheduled run with a phone alert). 2.0 - 20 December 2026 (a brief, not a workstation).
+**Version:** 4.0 - 27 December 2026 (a plugin that saves only in its own folder). 3.4 - 27 December 2026 (every time is shown in the person's own time zone). 3.3 - 27 December 2026 (email and calendar only, 25 emails opened at most, newest message only). 3.2 - 26 December 2026 (a bill is checked for payment before it is called open). 3.1 - 26 December 2026 (a scheduled run carries the choices in its own instructions and the page remembers what it showed). 3.0 - 25 December 2026 (personal: reads `my-brief.md`; 1 phone screen with the top 3 and the rest folded; any connected software; scheduled run with a phone alert). 2.0 - 20 December 2026 (a brief, not a workstation).
 
 A brief tells the person what today looks like and what needs them. It links to where the work lives. It never does the work.
+
+## THE FIRST RULE: THEIR FILES ARE THEIRS
+- Never change, move, rename, replace or delete a file or folder that was there before this plugin. That includes `CLAUDE.md`, memory, diaries, skills, settings, older briefs and their schedules.
+- Save only in the **BRIEF FOLDER**, inside the person's own Documents folder (their home folder if they have no Documents). It is the folder there whose name starts with `Morning Brief` and whose `my-brief.md` has the line `Made by: morning-brief plugin`. That line is the only proof that a folder is yours.
+- No such folder yet: setup creates `Morning Brief`. If that name is taken, leave it alone and create `Morning Brief (Claude)`, then `Morning Brief (Claude 2)` and so on.
+- Write nothing in the folder they have open. Reading it is fine.
 
 ## BEFORE YOU START
 **Scheduled run:** the choices, the never-show list and the page's address are in the task's own instructions, under MY CHOICES and NEVER SHOW. Use those wherever this method names a file. There is no folder to open.
 
-**The person is here:** BRIEF FOLDER is `Engine/` if it exists, otherwise `Morning Brief/`.
+**The person is here:** use the BRIEF FOLDER from the first rule.
 - Read `my-brief.md` there. It decides what you read, what you show, who comes first and the language.
-- **No `my-brief.md`:** if the person is here, say "Let's set up your brief first" and run `skills/set-up-my-morning-brief.md`.
+- **No `my-brief.md`:** if the person is here, say "Let's set up your brief first" and run the `morning-brief:setup` skill.
 
 ## RULES
 - Read only. Never send, reply, delete, archive, pay or change anything in their email or calendar.
@@ -31,7 +37,7 @@ Read only the email and calendar listed in `my-brief.md`. Never read other softw
 3. **Promises and chasing:** sent mail from 3 to 14 days ago where they asked for something and the last message is still theirs. At most 5, oldest first.
    **Catch this for me:** for each line, look in the places it names, read and unread, last 30 days. For promises, look in sent mail for what they said they would do and check whether a later message did it.
 4. **Weather:** only if a town is listed. Search the web for today and the next 3 days. If they chose weather, today's goes in 1 line under Today. Weather that affects an event on a later day is an item, such as "Move Wednesday's lawn job".
-5. **What was already shown:** read the current page before you build the new one. Its hidden `shown` list has the id and first date of each item. If the folder has a diary (`diary.md`, or the assistant's own), read its last 30 lines for open items.
+5. **What was already shown:** read the current page before you build the new one. Its hidden `shown` list has the id and first date of each item.
 6. **Never show:** drop everything that matches a line in `brief-suppressions.txt`.
 
 ## CHOOSE THE TOP 3
@@ -43,13 +49,13 @@ Put everything that needs the person in 1 list and rank it in this order:
 5. Someone else is waiting for an answer, longest first.
 6. A bill or deadline in the next 7 days.
 
-The first 3 are the top 3. The rest go in the group they belong to, such as bills to pay, or else under "more things". An item appears once on the page. A group's count and total still include an item shown in the top 3, with the words "1 is in your top 3". Fewer than 3 is fine: never fill the space. An item from the last brief with nothing new can stay in the top 3 only if it is still among the most urgent; add "day 3" to its line, counted from its first date in the `shown` list.
+The first 3 are the top 3. The rest go in the group they belong to, such as bills to pay, or else under "more things". An item appears once on the page. A group's count and total still include an item shown in the top 3, with the words "1 is in your top 3". If everything in a group is already in the top 3, leave the group out. Fewer than 3 is fine: never fill the space. An item from the last brief with nothing new can stay in the top 3 only if it is still among the most urgent; add "day 3" to its line, counted from its first date in the `shown` list.
 
 ## BUILD THE PAGE
-Copy `skills/morning-brief-page.html` to a temporary file outside the person's folder, because it will hold private email details. In a scheduled run, copy the current page instead: keep its head and styles exactly and replace everything inside `<main>`, using the same kinds of blocks. Fill every `{{...}}`, delete the comments and any section that is empty. Order:
+Copy `morning-brief-page.html`, which sits beside this file (`${CLAUDE_SKILL_DIR}/morning-brief-page.html`), to a temporary file outside the person's folder, because it will hold private email details. Delete that temporary file once the page is up. In a scheduled run, copy the current page instead: keep its head and styles exactly and replace everything inside `<main>`, using the same kinds of blocks. Fill every `{{...}}`, delete the comments and any section that is empty. Order:
 
 1. Greeting by the clock ("Good morning" before 12:00, "Good afternoon" until 18:00, then "Good evening"), first name, date and "from <assistant>" if there is one.
-2. **Today:** at most 4 lines, then the rest folded.
+2. **Today:** at most 4 lines, then the rest folded. If nothing is left today, show tomorrow here instead and call it "Tomorrow".
 3. **Your top 3:** what to do in 1 bold line, why in 1 short line, then 1 link.
 4. Folded, each 1 line with its count: bills to pay with the total, each other thing they asked to see, waiting on other people, more things.
 5. **What I read today,** folded: each place, how many emails or events and "could not read" where that is true. If any place failed, the folded line itself says "1 place could not be read".
@@ -79,5 +85,5 @@ The address lives in `morning-brief-link.txt` in the BRIEF FOLDER, or in the sch
 
 ## WHEN THEY ANSWER
 - "Never tell me about X": add X to `brief-suppressions.txt`, add it under NEVER SHOW in the scheduled task too and confirm in 1 line. "Show me X again" removes it from both.
-- "Change my brief", or a new time, place or topic: run `skills/set-up-my-morning-brief.md`.
+- "Change my brief", or a new time, place or topic: run the `morning-brief:setup` skill.
 - Help with an item: do it as a normal request. Anything that sends, pays or deletes needs their yes first.

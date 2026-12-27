@@ -1,15 +1,21 @@
 ---
-name: set-up-my-morning-brief
+name: setup
 description: One-time guided setup of a personal morning brief for anyone, such as a teacher, a gardener, a business owner or a parent. It looks at what the person already has (CLAUDE.md, an AI assistant, email, calendar, an existing brief), suggests what matters to them, builds the first brief and schedules it for the days and time they choose. Use when the person says "set up my morning brief", "build my morning brief" or "change my brief", or as the first task of an AI assistant that has just been born.
 ---
 
 # Set Up My Morning Brief
 
-**Version:** 1.3 - 27 December 2026 (Contigi AI): email and calendar only, from Google or Microsoft, with 7 questions. 1.2 - 26 December 2026: it never touches a scheduled task or page it did not make. 1.1 - 26 December 2026: the daily task carries the choices itself, so the person needs no other account. 1.0 - 25 December 2026.
-**Works with:** `morning-brief.md` (runs every day) and `morning-brief-page.html` (the look). Keep all 3 files together in the `skills/` folder.
-**Needs:** the Code tab of the Claude desktop app, opened on the person's own folder.
+**Version:** 2.0 - 27 December 2026: a plugin that saves only in its own folder and never changes the person's files. 1.3 - 27 December 2026 (Contigi AI): email and calendar only, from Google or Microsoft, with 7 questions. 1.2 - 26 December 2026: it never touches a scheduled task or page it did not make. 1.1 - 26 December 2026: the daily task carries the choices itself, so the person needs no other account. 1.0 - 25 December 2026.
+**Works with:** the `brief` skill in this plugin, which runs every day. Its file is `${CLAUDE_PLUGIN_ROOT}/skills/brief/SKILL.md`. If you opened this file directly and see that name unfilled, it means the folder 2 levels above this file.
+**Needs:** the Code tab of the Claude desktop app, opened on any folder. It works the same whatever is in it.
 
-This skill runs once. It ends with 1 file, `my-brief.md`, that says what this person wants to see. The daily skill reads those choices every time it runs.
+This skill runs once. It saves 3 small files in the BRIEF FOLDER: `my-brief.md` (what this person wants to see), `brief-suppressions.txt` (what to leave out) and `morning-brief-link.txt` (the page's address). The daily skill reads those choices every time it runs.
+
+## THE FIRST RULE: THEIR FILES ARE THEIRS
+- Never change, move, rename, replace or delete a file or folder that was there before this plugin. That includes `CLAUDE.md`, memory, diaries, skills, settings, older briefs and their schedules.
+- Save only in the **BRIEF FOLDER**, inside the person's own Documents folder (their home folder if they have no Documents). It is the folder there whose name starts with `Morning Brief` and whose `my-brief.md` has the line `Made by: morning-brief plugin`. That line is the only proof that a folder is yours.
+- No such folder yet: setup creates `Morning Brief`. If that name is taken, leave it alone and create `Morning Brief (Claude)`, then `Morning Brief (Claude 2)` and so on.
+- Write nothing in the folder they have open. Reading it is fine.
 
 ## HOW YOU TALK
 - Speak the person's own language. Use short, plain words and explain a technical word the first time, such as "a connector is a safe link between Claude and your software" and "the cloud is Claude's own computers".
@@ -31,15 +37,16 @@ Say: "I'll look in this folder to see what you already have."
 Look for:
 1. `CLAUDE.md`: their name, work, language, people and tools.
 2. An AI assistant: a skill file named after a person, or a name given in `CLAUDE.md`.
-3. The brief folder: use `Engine/` if it exists. If not, use `Morning Brief/` and create it when you first save. Below, **BRIEF FOLDER** means the one you chose.
-4. An existing brief: `my-brief.md` or `morning-brief-link.txt` in the BRIEF FOLDER. Look only in this folder. A scheduled task or page you find elsewhere in their account belongs to something else until they say otherwise.
-5. Connected email and calendar in this session.
+3. The BRIEF FOLDER, found by the first rule. When you create it, in STEP 5, tell them its name and place. Claude may ask them to allow this, because it is outside the folder they have open.
+4. This brief: `my-brief.md` in the BRIEF FOLDER, with its `Made by` line.
+5. An older brief that this plugin did not make: a morning brief skill, `my-brief.md`, `brief-suppressions.txt` or `morning-brief-link.txt` anywhere in the folder they have open. Look only there. A scheduled task or page you find elsewhere in their account belongs to something else until they say otherwise.
+6. Connected email and calendar in this session.
 
-Then take 1 route:
-- **`my-brief.md` exists:** they already have this brief. Show their choices in a few lines. If a line says "not finished", offer to carry on from that step. Otherwise ask what to change and change only that: a new email or calendar goes through STEP 3, new days or a new time through STEPS 6 and 7. After any change, update the scheduled task too, since it carries its own copy of the choices.
-- **An older brief exists:** say what you found. Keep its page link and its never-show list. Setup then upgrades it. Never make a second page or a second schedule.
+Then take the first route that fits. If they already have an AI assistant, sign as that assistant on any route:
+- **This brief exists:** they already have this brief. Show their choices in a few lines. If a line says "not finished", offer to carry on from that step. Otherwise ask what to change and change only that: a new email or calendar goes through STEP 3, new days or a new time through STEPS 6 and 7. After any change, update the scheduled task too, since it carries its own copy of the choices.
+- **An older brief exists:** say what you found and that you will not touch it. Offer to copy its choices and never-show list into the new brief, reading only. The new brief gets its own page. Tell them that "good morning" may still start the older one, that `/morning-brief:brief` always starts this one and that an older schedule keeps running until they turn it off themselves.
 - **A new AI assistant, just born:** say "This is my first job for you." Sign as that assistant and use everything the setup day already recorded.
-- **`CLAUDE.md` but no assistant, or an empty folder:** carry on as "your morning brief", signed by nobody.
+- **Anything else, an empty folder included:** carry on as "your morning brief", signed by nobody if there is no assistant.
 
 Tell them what you found in 4 lines or fewer, such as "I know you are a gardener. Gmail and Google Calendar are connected. You have no morning brief yet." If their name or what fills their day is still unknown, ask that first, in 1 question.
 
@@ -81,20 +88,22 @@ The brief reads 2 kinds of place: email and calendar, from Google or Microsoft. 
 **iCloud email or an Apple calendar:** say "Apple is coming next. Today your brief can read Google or Microsoft." If they also have a Google or Microsoft account, use that. If Apple is all they have, stop here kindly: save nothing and schedule nothing. Never suggest forwarding their email.
 
 ## STEP 4 - PEOPLE AND LIMITS (question 4)
-Ask: "Who should always come first? What should stay out?" 1 message, both answers. People go under "Always first". Topics to leave out go in `brief-suppressions.txt`, 1 per line, keeping what is already there.
+Ask: "Who should always come first? What should stay out?" 1 message, both answers. People go under "Always first". Topics to leave out go in `brief-suppressions.txt` in the BRIEF FOLDER, 1 per line, saved in STEP 5. Never write in an older brief's list.
 
 ## STEP 5 - SAVE AND SHOW THE FIRST BRIEF (question 5)
-1. Write `my-brief.md` in the BRIEF FOLDER, in the shape below. Under "When" write only "not finished: STEP 6" for now.
-2. Copy the old page link into `morning-brief-link.txt` if you found one in STEP 0.
-3. Make sure the brief starts when they ask. Create `.claude/skills/morning-brief/SKILL.md` and `.claude/skills/set-up-my-morning-brief/SKILL.md` if they are missing. Each has the same `name` and `description` as its full skill, then 1 line: "Read `skills/<file name>` in full and follow it."
-4. Run `skills/morning-brief.md` now and give them the link.
+1. Write `my-brief.md` and `brief-suppressions.txt` in the BRIEF FOLDER, `my-brief.md` in the shape below. Take the time zone from their main calendar, or from this computer if there is none. Under "When" write only "not finished: STEP 6" for now.
+2. If they said yes to copying an older brief's choices, use them here. Do not use its page link.
+3. Create no shortcut and nothing outside the BRIEF FOLDER. The plugin already makes the brief start when they ask.
+4. Run the `morning-brief:brief` skill now, or read its file and follow it if the skill is not loaded yet. Give them the link.
 5. Say: "Open it on your phone too: use the same Claude account." Ask: "What would you change?" Fix it, save it and rebuild, until they are happy.
 
 ```
 # My morning brief
+Made by: morning-brief plugin
 Name: Tom
 Signed by: Ivy            (or: nobody)
 Language: English
+Time zone: Europe/London
 What fills my day: gardener, 1-person business
 Town for weather: Watford (or: none)
 
@@ -131,8 +140,8 @@ Explain: "Once it is scheduled, it runs on Claude's own computers, so it arrives
 2. **The email and calendar connect through the Claude account,** not only through this computer.
 
 If one is missing, or they say not now:
-- Write their days and time, then "How: when I ask" and "not finished: <what is missing>".
-- Say plainly that it will not arrive by itself yet. For a fresh brief they open this folder in the Code tab and type "good morning". Their phone link then shows the new one.
+- Write their days and time, then "How: when I ask" and "not finished: <what is missing, or: they said not now>". Write "Phone alert: not tested" and leave out the schedule link.
+- Say plainly that it will not arrive by itself yet. For a fresh brief they open any folder in the Code tab and type "good morning", or `/morning-brief:brief` if they have an older brief. Their phone link then shows the new one.
 - Offer a repeating calendar reminder at their time and create it only on their yes.
 - Tell them to say "change my brief" when they are ready. Then go to FINISH.
 
@@ -159,7 +168,7 @@ NEVER SHOW
 <the lines of brief-suppressions.txt, or: nothing>
 
 THE METHOD
-<the full text of skills/morning-brief.md>
+<the full text of ${CLAUDE_PLUGIN_ROOT}/skills/brief/SKILL.md>
 ```
 
 ## STEP 7 - PROVE IT (question 7)
@@ -172,9 +181,10 @@ THE METHOD
 5. If the run failed, read the log, fix the cause and run it again. Never tell them it works until a run in the cloud has updated the page.
 
 ## FINISH
-Save the final state in `my-brief.md`. If they have a diary, add 1 line. Then say, in 5 lines or fewer:
+Save the final state in `my-brief.md`. Then say, in 6 lines or fewer:
 - the link to their brief
-- the days and time, or "say good morning whenever you want it"
+- the days and time, or "say good morning whenever you want it" (`/morning-brief:brief` if they have an older brief)
 - what it reads
 - "Say **change my brief** to change anything"
 - "Say **never tell me about** something and it stops showing"
+- where their choices are saved and that nothing else on their computer was changed
